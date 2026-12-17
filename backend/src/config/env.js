@@ -15,5 +15,7 @@ export const env = Object.freeze({
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '30d',
   geminiApiKey: process.env.GEMINI_API_KEY ?? '',
   geminiModel: process.env.GEMINI_MODEL ?? 'gemini-3.8-flash',
+  /** Optional model used for the final retry when the main model is overloaded. */
+  geminiFallbackModel: process.env.GEMINI_FALLBACK_MODEL ?? '',
   corsOrigin: (process.env.CORS_ORIGIN ?? '*').split(',').map((s) => s.trim()),
 });

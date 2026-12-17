@@ -4,26 +4,60 @@ import { HttpError } from '../../utils/http.js';
 
 let client = null;
 
+const MAX_ATTEMPTS = 3;
+const TIMEOUT_MS = 45_000;
+/** Overloaded / transient server errors worth retrying. */
+const RETRYABLE = new Set([429, 500, 502, 503, 504]);
+
 function getClient() {
   if (!env.geminiApiKey) throw new HttpError(503, 'Nemo’s AI is not configured yet (missing GEMINI_API_KEY).');
   client ??= new GoogleGenAI({ apiKey: env.geminiApiKey });
   return client;
 }
 
-/** Calls generateContent and converts SDK/network failures into a friendly HttpError. */
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * Calls generateContent with a timeout and retries transient failures (e.g. 503 "model overloaded")
+ * with exponential backoff. The last attempt uses GEMINI_FALLBACK_MODEL when configured.
+ * Converts final failures into a friendly HttpError.
+ */
 export async function generate(request) {
-  try {
-    return await getClient().models.generateContent({ model: env.geminiModel, ...request });
-  } catch (err) {
-    if (err instanceof HttpError) throw err;
-    console.error('[gemini]', err?.status ?? '', err?.message ?? err);
-    const status = Number(err?.status);
-    if (status === 429) throw new HttpError(429, 'Nemo is a little busy right now. Try again in a moment.');
-    if (status === 400 && /api key/i.test(err?.message ?? '')) {
-      throw new HttpError(503, 'Nemo’s AI key is invalid. Check GEMINI_API_KEY.');
+  const ai = getClient();
+  let lastError;
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
+    const useFallback = attempt === MAX_ATTEMPTS && env.geminiFallbackModel;
+    const model = useFallback ? env.geminiFallbackModel : env.geminiModel;
+    try {
+      return await ai.models.generateContent({
+        model,
+        ...request,
+        config: { ...request.config, abortSignal: AbortSignal.timeout(TIMEOUT_MS) },
+      });
+    } catch (err) {
+      lastError = err;
+      const status = Number(err?.status);
+      const timedOut = err?.name === 'TimeoutError' || err?.name === 'AbortError';
+      console.warn(`[gemini] attempt ${attempt}/${MAX_ATTEMPTS} on ${model} failed:`, status || err?.name, err?.message?.slice(0, 160));
+      if (!(RETRYABLE.has(status) || timedOut) || attempt === MAX_ATTEMPTS) break;
+      await sleep(800 * 2 ** (attempt - 1) + Math.random() * 400);
     }
-    throw new HttpError(502, 'Nemo couldn’t think that through just now. Please try again.');
   }
+  throw toHttpError(lastError);
+}
+
+function toHttpError(err) {
+  if (err instanceof HttpError) return err;
+  const status = Number(err?.status);
+  if (status === 429) return new HttpError(429, 'Nemo is a little busy right now. Try again in a moment.');
+  if (status === 503) return new HttpError(503, 'Nemo’s AI is very busy right now. Please try again in a minute.');
+  if ((status === 400 || status === 403) && /api key|permission/i.test(err?.message ?? '')) {
+    return new HttpError(503, 'Nemo’s AI key is invalid. Check GEMINI_API_KEY.');
+  }
+  if (err?.name === 'TimeoutError' || err?.name === 'AbortError') {
+    return new HttpError(504, 'Nemo took too long to think. Please try again.');
+  }
+  return new HttpError(502, 'Nemo couldn’t think that through just now. Please try again.');
 }
 
 /** One-shot structured call: returns parsed JSON matching `schema`. */
