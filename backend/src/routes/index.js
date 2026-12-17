@@ -7,6 +7,7 @@ import * as notifications from '../controllers/notifications.controller.js';
 import * as profile from '../controllers/profile.controller.js';
 import * as statements from '../controllers/statements.controller.js';
 import * as transactions from '../controllers/transactions.controller.js';
+import { env } from '../config/env.js';
 import { requireAuth } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import * as s from '../validators/schemas.js';
@@ -24,7 +25,14 @@ const bigJson = express.json({ limit: '15mb' });
 
 export const router = Router();
 
-router.get('/health', (_req, res) => res.json({ ok: true, service: 'nemo-api' }));
+// Reports configuration (never secrets) so deploys are easy to verify.
+router.get('/health', (_req, res) =>
+  res.json({
+    ok: true,
+    service: 'nemo-api',
+    ai: { keyConfigured: Boolean(env.geminiApiKey), model: env.geminiModel, fallbackModel: env.geminiFallbackModel || null },
+  }),
+);
 
 // Auth & account
 router.post('/auth/signup', authLimiter, validate(s.signupSchema), h(auth.signup));
