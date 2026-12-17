@@ -32,7 +32,7 @@ export function Donut({ data, size = 180, stroke = 22, children }: Props) {
     <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
       <Svg width={size} height={size} style={{ position: 'absolute' }}>
         <Circle cx={size / 2} cy={size / 2} r={r} stroke={colors.bgDeep} strokeWidth={stroke} fill="none" />
-        <G rotation={-90} origin={`${size / 2}, ${size / 2}`}>
+        <G transform={`rotate(-90 ${size / 2} ${size / 2})`}>
           {data.map((d, i) => (
             <Slice key={d.key} index={i} r={r} c={c} size={size} stroke={stroke} len={Math.max(0, lengths[i] - gap)} start={starts[i]} color={d.color} />
           ))}
