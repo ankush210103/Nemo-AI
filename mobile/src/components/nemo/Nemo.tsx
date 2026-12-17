@@ -1,5 +1,5 @@
-import { memo, useEffect } from 'react';
-import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
+import { memo, useEffect, useId } from 'react';
+import { Platform, Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated, {
   Easing,
   cancelAnimation,
@@ -37,6 +37,8 @@ export interface NemoProps {
 }
 
 const CLOSED_EYES: Mood[] = ['proud', 'calm', 'sleepy'];
+/** Arms pivot at the shoulder on native; react-native-web doesn't accept transformOrigin on animated views. */
+const SHOULDER_PIVOT: ViewStyle = Platform.OS === 'web' ? {} : { transformOrigin: 'top' };
 
 /**
  * Nemo, drawn in SVG so every part can move: blinking eyes, mood-driven brows and mouth,
@@ -53,6 +55,8 @@ function NemoBase({
   style,
 }: NemoProps) {
   const s = size / 200;
+  // Each instance needs its own gradient id: ids are global on web and would clash between Nemos.
+  const gradientId = `nemoBody-${useId().replace(/:/g, '')}`;
 
   // --- shared values ---------------------------------------------------------------
   const float = useSharedValue(0);
@@ -221,21 +225,21 @@ function NemoBase({
         <Animated.View
           style={[
             styles.arm,
-            { width: armW, height: armH, borderRadius: armW, left: 20 * s, top: 112 * s, transformOrigin: 'top' },
+            { width: armW, height: armH, borderRadius: armW, left: 20 * s, top: 112 * s, ...SHOULDER_PIVOT },
             leftArmStyle,
           ]}
         />
         <Animated.View
           style={[
             styles.arm,
-            { width: armW, height: armH, borderRadius: armW, left: 154 * s, top: 112 * s, transformOrigin: 'top' },
+            { width: armW, height: armH, borderRadius: armW, left: 154 * s, top: 112 * s, ...SHOULDER_PIVOT },
             rightArmStyle,
           ]}
         />
 
         <Svg width={size} height={size} viewBox="0 0 200 200">
           <Defs>
-            <RadialGradient id="nemoBody" cx="38%" cy="30%" r="75%">
+            <RadialGradient id={gradientId} cx="38%" cy="30%" r="75%">
               <Stop offset="0" stopColor={colors.nemoLight} />
               <Stop offset="0.55" stopColor={colors.nemo} />
               <Stop offset="1" stopColor={colors.nemoDark} />
@@ -249,7 +253,7 @@ function NemoBase({
           {/* body */}
           <Path
             d="M100 26 C150 26 182 62 182 108 C182 150 148 178 100 178 C52 178 18 150 18 108 C18 62 50 26 100 26 Z"
-            fill="url(#nemoBody)"
+            fill={`url(#${gradientId})`}
           />
           {/* glossy highlight */}
           <Ellipse cx={68} cy={56} rx={22} ry={11} fill="#FFFFFF" opacity={0.55} transform="rotate(-28 68 56)" />

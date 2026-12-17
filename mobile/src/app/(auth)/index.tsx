@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { useCallback, useRef, useState } from 'react';
-import { Dimensions, FlatList, StyleSheet, View, type ListViewToken } from 'react-native';
+import { useRef, useState } from 'react';
+import { Dimensions, FlatList, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import Animated, { FadeInDown, useAnimatedStyle, withSpring } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Nemo } from '@/components/nemo/Nemo';
@@ -39,12 +39,18 @@ export default function Welcome() {
   const insets = useSafeAreaInsets();
   const [index, setIndex] = useState(0);
   const listRef = useRef<FlatList>(null);
-  const onViewable = useCallback(({ viewableItems }: { viewableItems: ListViewToken[] }) => {
-    if (viewableItems[0]?.index != null) setIndex(viewableItems[0].index);
-  }, []);
+  const goTo = (i: number) => {
+    setIndex(i);
+    listRef.current?.scrollToOffset({ offset: i * width, animated: true });
+  };
+  // Keep the dots in sync when the user swipes.
+  const onScrollEnd = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const i = Math.round(e.nativeEvent.contentOffset.x / width);
+    if (i !== index && i >= 0 && i < SLIDES.length) setIndex(i);
+  };
 
   const last = index === SLIDES.length - 1;
-  const next = () => (last ? router.push('/sign-up') : listRef.current?.scrollToIndex({ index: index + 1 }));
+  const next = () => (last ? router.push('/sign-up') : goTo(index + 1));
 
   return (
     <LinearGradient colors={['#E4FBF6', colors.bg, colors.bg]} style={[styles.root, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 16 }]}>
@@ -56,7 +62,7 @@ export default function Welcome() {
           </Text>
         </View>
         {!last ? (
-          <Tappable onPress={() => listRef.current?.scrollToIndex({ index: SLIDES.length - 1 })}>
+          <Tappable onPress={() => goTo(SLIDES.length - 1)}>
             <Text variant="title" color={colors.muted}>
               Skip
             </Text>
@@ -71,8 +77,8 @@ export default function Welcome() {
         pagingEnabled
         showsHorizontalScrollIndicator={false}
         keyExtractor={(s) => s.title}
-        onViewableItemsChanged={onViewable}
-        viewabilityConfig={{ itemVisiblePercentThreshold: 60 }}
+        onMomentumScrollEnd={onScrollEnd}
+        getItemLayout={(_, i) => ({ length: width, offset: width * i, index: i })}
         renderItem={({ item, index: i }) => (
           <View style={{ width, paddingHorizontal: 28, justifyContent: 'center' }}>
             <View style={styles.stage}>

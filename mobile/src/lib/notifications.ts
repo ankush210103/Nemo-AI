@@ -18,6 +18,8 @@ Notifications.setNotificationHandler({
 });
 
 let hasRemotePush = false;
+/** expo-notifications is native-only; every helper below is a no-op in the browser. */
+const supported = Platform.OS !== 'web';
 
 async function ensureChannel() {
   if (Platform.OS === 'android') {
@@ -32,6 +34,7 @@ async function ensureChannel() {
 
 /** Asks for permission (once) and returns whether notifications are allowed. */
 export async function ensurePermission(): Promise<boolean> {
+  if (!supported) return false;
   await ensureChannel();
   const current = await Notifications.getPermissionsAsync();
   if (current.granted) return true;
@@ -45,6 +48,7 @@ export async function ensurePermission(): Promise<boolean> {
  * EAS projectId). In Expo Go on Android this is unavailable, so we fall back to local notifications.
  */
 export async function registerForPush() {
+  if (!supported) return null;
   try {
     if (!Device.isDevice || !(await ensurePermission())) return null;
     const projectId = Constants.expoConfig?.extra?.eas?.projectId ?? Constants.easConfig?.projectId;
@@ -89,7 +93,7 @@ export async function scheduleReminders(prefs: NotificationPrefs) {
 
 /** Shows server-raised alerts (e.g. budget thresholds) right away when remote push isn't available. */
 export async function presentAlerts(alerts: AppNotification[] | undefined) {
-  if (!alerts?.length || hasRemotePush) return;
+  if (!supported || !alerts?.length || hasRemotePush) return;
   for (const a of alerts) {
     await Notifications.scheduleNotificationAsync({
       content: { title: a.title, body: a.body, data: { route: a.route } },
@@ -112,7 +116,7 @@ const ROUTE_ALIASES: Record<string, string> = { '/budget': '/plan', '/goals': '/
 /** Opens the screen a notification points to, both on cold start and while running. */
 export function useNotificationRouting(enabled: boolean) {
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || !supported) return;
     const open = (response: Notifications.NotificationResponse | null) => {
       const route = response?.notification.request.content.data?.route;
       if (typeof route === 'string') {

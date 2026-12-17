@@ -1,4 +1,4 @@
-import * as SecureStore from 'expo-secure-store';
+import { secureStorage } from './storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { api, setAuthToken, setUnauthorizedHandler } from './api';
@@ -25,14 +25,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const startSession = useCallback(async (token: string, u: User) => {
     setAuthToken(token);
-    await SecureStore.setItemAsync(TOKEN_KEY, token);
+    await secureStorage.set(TOKEN_KEY, token);
     setUser(u);
     setStatus('signedIn');
   }, []);
 
   const signOut = useCallback(async () => {
     setAuthToken(null);
-    await SecureStore.deleteItemAsync(TOKEN_KEY);
+    await secureStorage.remove(TOKEN_KEY);
     queryClient.clear();
     setUser(null);
     setStatus('signedOut');
@@ -42,7 +42,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     setUnauthorizedHandler(() => void signOut());
     (async () => {
-      const token = await SecureStore.getItemAsync(TOKEN_KEY);
+      const token = await secureStorage.get(TOKEN_KEY);
       if (!token) return setStatus('signedOut');
       setAuthToken(token);
       try {

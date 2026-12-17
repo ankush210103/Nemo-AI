@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { forwardRef, useState, type ComponentProps, type ReactNode } from 'react';
-import { StyleSheet, TextInput, View, type StyleProp, type TextInputInstance, type TextInputProps, type ViewStyle } from 'react-native';
+import { Platform, StyleSheet, TextInput, View, type StyleProp, type TextInputInstance, type TextInputProps, type ViewStyle } from 'react-native';
 import { currencySymbol } from '@/lib/format';
 import { colors, fonts, radius } from '@/theme/tokens';
 import { Text } from './Text';
@@ -100,7 +100,16 @@ const styles = StyleSheet.create({
   },
   focused: { borderColor: colors.primary },
   errored: { borderColor: colors.coral },
-  input: { flex: 1, fontFamily: fonts.bold, fontSize: 16, color: colors.ink, paddingVertical: 12 },
+  input: {
+    flex: 1,
+    minWidth: 0, // lets the field shrink inside narrow rows instead of overflowing
+    fontFamily: fonts.bold,
+    fontSize: 16,
+    color: colors.ink,
+    paddingVertical: 12,
+    // The field's own border shows focus; hide the browser's outline on web.
+    ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null),
+  },
   below: { marginTop: 6, marginLeft: 4 },
   money: { fontFamily: fonts.heavy, fontSize: 18 },
 });

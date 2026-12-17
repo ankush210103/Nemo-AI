@@ -94,7 +94,7 @@ function Dashboard({ s }: { s: Snapshot }) {
           <View style={styles.heroStats}>
             <HeroStat label="Income" value={money(s.income.basis)} badge={s.income.tracked >= s.income.planned && s.income.tracked > 0 ? 'Recorded' : 'Estimate'} />
             <HeroStat label="Spent" value={money(s.expenses.spent)} badge="Recorded" />
-            <HeroStat label="Left" value={money(s.left)} badge="Calculated" />
+            <HeroStat label="Bills ahead" value={money(Math.max(0, s.income.basis - s.expenses.spent - s.safeToSpend))} badge="Planned" />
           </View>
         </LinearGradient>
       </Animated.View>
