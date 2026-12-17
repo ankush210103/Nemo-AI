@@ -148,7 +148,7 @@ export const api = {
 
   // Nemo
   chat: (b: { conversationId?: string; text: string }) =>
-    post<{ conversation: { id: string; title: string }; message: ChatMessage; changedData: boolean }>('/nemo/chat', b, 60000),
+    post<{ conversation: { id: string; title: string }; message: ChatMessage; changedData: boolean }>('/nemo/chat', b, 90000),
   conversations: () => get<{ conversations: ConversationSummary[] }>('/nemo/conversations'),
   conversation: (id: string) => get<{ conversation: Conversation }>(`/nemo/conversations/${id}`),
   deleteConversation: (id: string) => del(`/nemo/conversations/${id}`),
