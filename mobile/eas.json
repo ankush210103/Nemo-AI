@@ -8,11 +8,11 @@
     "preview": {
       "distribution": "internal",
       "android": { "buildType": "apk" },
-      "env": { "EXPO_PUBLIC_API_URL": "https://nemo-api.onrender.com" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://nemo-ai-b2g4.onrender.com" }
     },
     "production": {
       "autoIncrement": true,
-      "env": { "EXPO_PUBLIC_API_URL": "https://nemo-api.onrender.com" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://nemo-ai-b2g4.onrender.com" }
     }
   },
   "submit": { "production": {} }
