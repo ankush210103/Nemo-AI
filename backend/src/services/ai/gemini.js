@@ -10,6 +10,9 @@ const PRIMARY_TIMEOUT_MS = 25_000;
 const FALLBACK_TIMEOUT_MS = 45_000;
 /** Overloaded / transient server errors worth retrying. */
 const RETRYABLE = new Set([429, 500, 502, 503, 504]);
+/** After the primary model fails, skip it for a while (circuit breaker) so requests stay fast. */
+const PRIMARY_COOLDOWN_MS = 5 * 60_000;
+let primaryDownUntil = 0;
 
 function getClient() {
   if (!env.geminiApiKey) throw new HttpError(503, 'Nemo’s AI is not configured yet (missing GEMINI_API_KEY).');
@@ -21,14 +24,16 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /**
  * Calls generateContent with a timeout and retries transient failures (e.g. 503 "model overloaded").
- * After the first failure it switches to GEMINI_FALLBACK_MODEL (when configured) for the remaining attempts.
+ * After the first failure it switches to GEMINI_FALLBACK_MODEL (when configured) for the remaining attempts,
+ * and keeps using the fallback for a cooldown period before trying the primary model again.
  * Converts final failures into a friendly HttpError.
  */
 export async function generate(request) {
   const ai = getClient();
   let lastError;
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
-    const useFallback = attempt > 1 && Boolean(env.geminiFallbackModel);
+    const primaryDown = Date.now() < primaryDownUntil;
+    const useFallback = Boolean(env.geminiFallbackModel) && (attempt > 1 || primaryDown);
     const model = useFallback ? env.geminiFallbackModel : env.geminiModel;
     const timeout = useFallback || !env.geminiFallbackModel ? FALLBACK_TIMEOUT_MS : PRIMARY_TIMEOUT_MS;
     try {
@@ -41,6 +46,7 @@ export async function generate(request) {
       lastError = err;
       const status = Number(err?.status);
       const timedOut = err?.name === 'TimeoutError' || err?.name === 'AbortError';
+      if (!useFallback && (RETRYABLE.has(status) || timedOut)) primaryDownUntil = Date.now() + PRIMARY_COOLDOWN_MS;
       console.warn(`[gemini] attempt ${attempt}/${MAX_ATTEMPTS} on ${model} failed:`, status || err?.name, err?.message?.slice(0, 160));
       if (!(RETRYABLE.has(status) || timedOut) || attempt === MAX_ATTEMPTS) break;
       await sleep(400 * attempt + Math.random() * 300);
