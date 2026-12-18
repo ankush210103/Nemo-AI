@@ -73,17 +73,17 @@ function Dashboard({ s }: { s: Snapshot }) {
     <View style={{ gap: 18 }}>
       {/* HERO */}
       <Animated.View entering={FadeInDown.springify().damping(16)}>
-        <LinearGradient colors={['#17C3AF', '#0E9A8A']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
+        <LinearGradient colors={[colors.teal, colors.night]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
           <View style={styles.heroBlob} />
           <View style={{ flexDirection: 'row' }}>
             <View style={{ flex: 1 }}>
-              <Text variant="label" color="#BDF5EC">
+              <Text variant="label" color={colors.mist}>
                 Safe to spend · {monthName()}
               </Text>
               <Text variant="number" color={colors.white} style={{ fontSize: 38, lineHeight: 46, marginTop: 4 }} adjustsFontSizeToFit numberOfLines={1}>
                 {money(s.safeToSpend)}
               </Text>
-              <Text variant="small" color="#DDFBF6">
+              <Text variant="small" color="#D5E8E7">
                 ≈ {money(s.dailyAllowance)} a day · {s.daysLeft} days left
               </Text>
             </View>
@@ -254,13 +254,13 @@ function Dashboard({ s }: { s: Snapshot }) {
 function HeroStat({ label, value, badge }: { label: string; value: string; badge: string }) {
   return (
     <View style={{ flex: 1 }}>
-      <Text variant="caption" color="#BDF5EC">
+      <Text variant="caption" color="#B9D7D6">
         {label}
       </Text>
       <Text variant="title" color={colors.white} style={{ fontFamily: 'Nunito_900Black' }} numberOfLines={1} adjustsFontSizeToFit>
         {value}
       </Text>
-      <Text variant="caption" color="#8FE3D6" style={{ fontSize: 10 }}>
+      <Text variant="caption" color={colors.mist} style={{ fontSize: 10 }}>
         {badge.toUpperCase()}
       </Text>
     </View>
@@ -336,7 +336,7 @@ const styles = StyleSheet.create({
     borderColor: colors.surface,
   },
   hero: { borderRadius: radius.xl, padding: 20, overflow: 'hidden', ...shadow.glow },
-  heroBlob: { position: 'absolute', width: 220, height: 220, borderRadius: 110, backgroundColor: 'rgba(255,255,255,0.08)', top: -90, right: -60 },
+  heroBlob: { position: 'absolute', width: 220, height: 220, borderRadius: 110, backgroundColor: 'rgba(136,189,188,0.12)', top: -90, right: -60 },
   heroStats: { flexDirection: 'row', marginTop: 16, gap: 8 },
   nemoCard: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   actions: { flexDirection: 'row', gap: 10 },
@@ -359,7 +359,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.lg,
     borderWidth: 2,
     borderStyle: 'dashed',
-    borderColor: '#B9E9DF',
+    borderColor: colors.mintLine,
     alignItems: 'center',
     justifyContent: 'center',
     padding: 16,

@@ -199,7 +199,7 @@ export default function NemoChat() {
                 </Animated.View>
               ))}
               <Animated.View entering={FadeInDown.delay(560)}>
-                <Tappable onPress={() => send('I spent 450 on lunch today')} style={[styles.starter, { backgroundColor: colors.lavenderSoft, borderColor: '#E0D8FD' }]}>
+                <Tappable onPress={() => send('I spent 450 on lunch today')} style={[styles.starter, { backgroundColor: colors.lavenderSoft, borderColor: colors.lavenderLine }]}>
                   <Text variant="small" style={{ fontFamily: 'Nunito_700Bold' }}>
                     ✨ Try: “I spent 450 on lunch today”
                   </Text>

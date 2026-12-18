@@ -21,7 +21,7 @@ export function GoalCard({ goal, onPress, width = 168 }: { goal: Goal; onPress?:
         {done ? 'Reached! 🎉' : `${moneyShort(goal.savedAmount)} of ${money(goal.targetAmount)}`}
       </Text>
       <View style={[styles.pct, { backgroundColor: done ? colors.sunSoft : colors.primarySoft }]}>
-        <Text variant="caption" color={done ? '#9A6B00' : colors.primaryDeep}>
+        <Text variant="caption" color={done ? colors.sunInk : colors.primaryDeep}>
           {Math.round(pct * 100)}%
         </Text>
       </View>
@@ -31,6 +31,6 @@ export function GoalCard({ goal, onPress, width = 168 }: { goal: Goal; onPress?:
 
 const styles = StyleSheet.create({
   card: { padding: 16, borderRadius: radius.lg, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, ...shadow.soft },
-  done: { borderColor: '#FBE6AE' },
+  done: { borderColor: colors.sunLine },
   pct: { position: 'absolute', top: 14, right: 14, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999 },
 });

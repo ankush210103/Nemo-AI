@@ -7,12 +7,12 @@ import { Text } from './Text';
 type Kind = 'estimate' | 'actual' | 'ai' | 'neutral' | 'warning' | 'success';
 
 const kinds: Record<Kind, { bg: string; fg: string; icon?: ComponentProps<typeof Ionicons>['name']; label?: string }> = {
-  estimate: { bg: colors.sunSoft, fg: '#9A6B00', icon: 'pencil', label: 'Estimate' },
+  estimate: { bg: colors.sunSoft, fg: colors.sunInk, icon: 'pencil', label: 'Estimate' },
   actual: { bg: colors.primarySoft, fg: colors.primaryDeep, icon: 'checkmark-circle', label: 'Recorded' },
-  ai: { bg: colors.lavenderSoft, fg: '#5B45C9', icon: 'sparkles', label: 'Nemo' },
+  ai: { bg: colors.lavenderSoft, fg: colors.lavenderInk, icon: 'sparkles', label: 'Nemo' },
   neutral: { bg: colors.bgDeep, fg: colors.inkSoft },
   warning: { bg: colors.coralSoft, fg: colors.coral, icon: 'alert-circle' },
-  success: { bg: '#E3F8E8', fg: '#1E9E46', icon: 'checkmark-circle' },
+  success: { bg: colors.primarySoft, fg: colors.primary, icon: 'checkmark-circle' },
 };
 
 /**

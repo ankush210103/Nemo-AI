@@ -17,7 +17,7 @@
     "android": {
       "package": "com.nemoai.app",
       "adaptiveIcon": {
-        "backgroundColor": "#FBF6EE",
+        "backgroundColor": "#EEF5F4",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
@@ -40,7 +40,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#FBF6EE",
+          "backgroundColor": "#EEF5F4",
           "image": "./assets/splash-icon.png",
           "imageWidth": 180,
           "resizeMode": "contain"
@@ -49,7 +49,7 @@
       [
         "expo-notifications",
         {
-          "color": "#14B8A6",
+          "color": "#254E58",
           "defaultChannel": "default"
         }
       ],

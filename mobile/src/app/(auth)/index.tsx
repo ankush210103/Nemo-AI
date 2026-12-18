@@ -53,7 +53,7 @@ export default function Welcome() {
   const next = () => (last ? router.push('/sign-up') : goTo(index + 1));
 
   return (
-    <LinearGradient colors={['#E4FBF6', colors.bg, colors.bg]} style={[styles.root, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 16 }]}>
+    <LinearGradient colors={['#D3E8E7', colors.bg, colors.bg]} style={[styles.root, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 16 }]}>
       <View style={styles.top}>
         <View style={styles.logo}>
           <Nemo size={30} floating={false} interactive={false} />

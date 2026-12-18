@@ -13,10 +13,10 @@ interface Props {
 
 const tones = {
   default: { backgroundColor: colors.surface, borderColor: colors.line },
-  mint: { backgroundColor: colors.primarySoft, borderColor: '#C3EEE6' },
-  sun: { backgroundColor: colors.sunSoft, borderColor: '#FBE6AE' },
-  lavender: { backgroundColor: colors.lavenderSoft, borderColor: '#E0D8FD' },
-  coral: { backgroundColor: colors.coralSoft, borderColor: '#FFD3CC' },
+  mint: { backgroundColor: colors.primarySoft, borderColor: colors.mintLine },
+  sun: { backgroundColor: colors.sunSoft, borderColor: colors.sunLine },
+  lavender: { backgroundColor: colors.lavenderSoft, borderColor: colors.lavenderLine },
+  coral: { backgroundColor: colors.coralSoft, borderColor: colors.coralLine },
   ink: { backgroundColor: colors.ink, borderColor: colors.ink },
 };
 

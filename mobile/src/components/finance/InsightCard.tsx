@@ -9,7 +9,7 @@ import { colors } from '@/theme/tokens';
 const TONE = {
   positive: { tone: 'mint', icon: 'leaf', color: colors.primaryDeep },
   warning: { tone: 'coral', icon: 'alert-circle', color: colors.coral },
-  info: { tone: 'lavender', icon: 'bulb', color: '#5B45C9' },
+  info: { tone: 'lavender', icon: 'bulb', color: colors.lavenderInk },
 } as const;
 
 const ALIASES: Record<string, string> = { '/budget': '/plan', '/goals': '/plan' };

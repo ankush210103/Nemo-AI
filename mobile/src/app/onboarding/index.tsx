@@ -35,7 +35,7 @@ const PATHS: { key: string; title: string; body: string; icon: Icon; tint: strin
     body: 'Drop in a PDF and I’ll find your income, bills and spending for you.',
     icon: 'document-text',
     tint: colors.lavenderSoft,
-    color: '#5B45C9',
+    color: colors.lavenderInk,
     badge: 'Fastest',
     href: '/onboarding/statement',
   },
@@ -45,7 +45,7 @@ const PATHS: { key: string; title: string; body: string; icon: Icon; tint: strin
     body: 'Five quick screens with taps and numbers. About two minutes.',
     icon: 'create',
     tint: colors.sunSoft,
-    color: '#9A6B00',
+    color: colors.sunInk,
     href: '/onboarding/manual',
   },
 ];
