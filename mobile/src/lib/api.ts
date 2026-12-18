@@ -45,12 +45,41 @@ export function setUnauthorizedHandler(fn: () => void) {
   onUnauthorized = fn;
 }
 
-async function request<T>(method: string, path: string, body?: unknown, timeoutMs = 30000): Promise<T> {
+/**
+ * The API runs on Render's free tier, which sleeps after ~15 minutes idle and takes up to ~60s to
+ * start again. While it starts, requests fail with 502/503/504 or time out. We keep retrying for a
+ * while and tell the UI the server is "waking" so users see a friendly message instead of an error.
+ */
+const WAKE_BUDGET_MS = 90_000;
+const RETRY_DELAY_MS = 3_000;
+const WAKING_STATUSES = new Set([502, 503, 504]);
+
+type ServerStatus = 'ok' | 'waking';
+const statusListeners = new Set<(s: ServerStatus) => void>();
+let serverStatus: ServerStatus = 'ok';
+
+function setServerStatus(s: ServerStatus) {
+  if (s === serverStatus) return;
+  serverStatus = s;
+  statusListeners.forEach((fn) => fn(s));
+}
+
+/** Subscribe to "server is waking up" changes. Returns an unsubscribe function. */
+export function subscribeServerStatus(fn: (s: ServerStatus) => void) {
+  statusListeners.add(fn);
+  fn(serverStatus);
+  return () => {
+    statusListeners.delete(fn);
+  };
+}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+async function fetchOnce(method: string, path: string, body: unknown, timeoutMs: number): Promise<Response> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
-  let res: Response;
   try {
-    res = await fetch(`${API_URL}/api${path}`, {
+    return await fetch(`${API_URL}/api${path}`, {
       method,
       headers: {
         'Content-Type': 'application/json',
@@ -59,16 +88,40 @@ async function request<T>(method: string, path: string, body?: unknown, timeoutM
       body: body === undefined ? undefined : JSON.stringify(body),
       signal: controller.signal,
     });
-  } catch (err) {
-    const aborted = (err as Error)?.name === 'AbortError';
-    throw new ApiError(
-      aborted
-        ? 'This is taking longer than usual. The server may be waking up — please try again.'
-        : 'Can’t reach Nemo’s servers. Check your connection and try again.',
-      0,
-    );
   } finally {
     clearTimeout(timer);
+  }
+}
+
+async function request<T>(method: string, path: string, body?: unknown, timeoutMs = 30000): Promise<T> {
+  const started = Date.now();
+  let res: Response | null = null;
+  let lastNetworkError: unknown = null;
+
+  // Retry only while the server looks asleep (gateway errors, timeouts, no connection).
+  // A 502/503/504 from Render's proxy means the request never reached the app, so retrying is safe.
+  while (Date.now() - started < WAKE_BUDGET_MS) {
+    try {
+      res = await fetchOnce(method, path, body, timeoutMs);
+      lastNetworkError = null;
+      if (!WAKING_STATUSES.has(res.status)) break;
+    } catch (err) {
+      res = null;
+      lastNetworkError = err;
+    }
+    setServerStatus('waking');
+    await sleep(RETRY_DELAY_MS);
+  }
+  setServerStatus('ok');
+
+  if (!res || WAKING_STATUSES.has(res.status)) {
+    const offline = lastNetworkError && (lastNetworkError as Error)?.name !== 'AbortError';
+    throw new ApiError(
+      offline
+        ? 'Can’t reach Nemo’s servers. Check your connection and try again.'
+        : 'Nemo’s server is taking too long to wake up. Please try again in a moment.',
+      res?.status ?? 0,
+    );
   }
 
   if (res.status === 204) return undefined as T;
@@ -78,6 +131,11 @@ async function request<T>(method: string, path: string, body?: unknown, timeoutM
     throw new ApiError(data?.error?.message ?? 'Something went wrong. Please try again.', res.status);
   }
   return data as T;
+}
+
+/** Fire-and-forget ping so a sleeping server starts booting the moment the app opens. */
+export function wakeServer() {
+  fetchOnce('GET', '/health', undefined, 60_000).catch(() => {});
 }
 
 const get = <T>(p: string) => request<T>('GET', p);

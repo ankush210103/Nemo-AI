@@ -13,12 +13,16 @@ import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AnimatedSplash } from '@/components/nemo/AnimatedSplash';
+import { ServerWakeBanner } from '@/components/ServerWakeBanner';
 import { ToastProvider } from '@/components/ui/Toast';
+import { wakeServer } from '@/lib/api';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { registerForPush, scheduleReminders, useNotificationRouting } from '@/lib/notifications';
 import { colors } from '@/theme/tokens';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
+// Start waking the API (free hosting sleeps when idle) while the splash animation plays.
+wakeServer();
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 30_000, retry: 1 } },
@@ -40,6 +44,7 @@ export default function RootLayout() {
           <ToastProvider>
             <StatusBar style="dark" />
             <RootNavigator />
+            <ServerWakeBanner />
           </ToastProvider>
         </AuthProvider>
       </QueryClientProvider>
