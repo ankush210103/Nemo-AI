@@ -88,9 +88,9 @@ export default function Review() {
               </View>
               <View style={styles.flowRow}>
                 <Flow label="In" value={money(income)} color={colors.primaryGlow} />
-                <Ionicons name="remove" size={18} color="#5E7F84" />
-                <Flow label="Out" value={money(expenses)} color="#E6B3A6" />
-                <Ionicons name="pause" size={14} color="#5E7F84" style={{ transform: [{ rotate: '90deg' }] }} />
+                <Ionicons name="remove" size={18} color="#4F6B8A" />
+                <Flow label="Out" value={money(expenses)} color="#FFB3B3" />
+                <Ionicons name="pause" size={14} color="#4F6B8A" style={{ transform: [{ rotate: '90deg' }] }} />
                 <Flow label="Left" value={money(room)} color={colors.white} />
               </View>
             </Card>
@@ -144,7 +144,7 @@ export default function Review() {
 function Flow({ label, value, color }: { label: string; value: string; color: string }) {
   return (
     <View style={{ alignItems: 'center', flex: 1 }}>
-      <Text variant="caption" color="#A9C4C6">
+      <Text variant="caption" color="#9FB6CF">
         {label}
       </Text>
       <Text variant="title" color={color} style={{ fontFamily: 'Nunito_900Black' }} numberOfLines={1} adjustsFontSizeToFit>

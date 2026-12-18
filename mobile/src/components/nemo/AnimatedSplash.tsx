@@ -24,7 +24,7 @@ export function AnimatedSplash({ ready, onDone }: { ready: boolean; onDone: () =
 
   return (
     <Animated.View exiting={FadeOut.duration(350)} style={StyleSheet.absoluteFill}>
-      <LinearGradient colors={['#CFE5E4', colors.bg, '#ECE8E1']} style={styles.root}>
+      <LinearGradient colors={['#CDEBFA', colors.bg, colors.white]} style={styles.root}>
         <Animated.View entering={ZoomIn.springify().damping(9).delay(150)}>
           <Nemo size={190} mood="happy" waving />
         </Animated.View>

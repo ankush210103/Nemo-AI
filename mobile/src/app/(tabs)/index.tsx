@@ -73,21 +73,23 @@ function Dashboard({ s }: { s: Snapshot }) {
     <View style={{ gap: 18 }}>
       {/* HERO */}
       <Animated.View entering={FadeInDown.springify().damping(16)}>
-        <LinearGradient colors={[colors.teal, colors.night]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
+        <LinearGradient colors={[colors.heroStart, colors.heroEnd]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
           <View style={styles.heroBlob} />
           <View style={{ flexDirection: 'row' }}>
             <View style={{ flex: 1 }}>
-              <Text variant="label" color={colors.mist}>
+              <Text variant="label" color="#D6F3FF">
                 Safe to spend · {monthName()}
               </Text>
               <Text variant="number" color={colors.white} style={{ fontSize: 38, lineHeight: 46, marginTop: 4 }} adjustsFontSizeToFit numberOfLines={1}>
                 {money(s.safeToSpend)}
               </Text>
-              <Text variant="small" color="#D5E8E7">
+              <Text variant="small" color="#EAF8FF">
                 ≈ {money(s.dailyAllowance)} a day · {s.daysLeft} days left
               </Text>
             </View>
-            <Nemo size={96} mood={s.health.mood} style={{ marginTop: -6, marginRight: -6 }} />
+            <View style={styles.heroNemo}>
+              <Nemo size={88} mood={s.health.mood} />
+            </View>
           </View>
 
           <ProgressBar value={s.income.basis ? s.expenses.spent / s.income.basis : 0} color={colors.white} track="rgba(255,255,255,0.25)" height={8} marker={s.monthProgress} style={{ marginTop: 16 }} />
@@ -254,13 +256,13 @@ function Dashboard({ s }: { s: Snapshot }) {
 function HeroStat({ label, value, badge }: { label: string; value: string; badge: string }) {
   return (
     <View style={{ flex: 1 }}>
-      <Text variant="caption" color="#B9D7D6">
+      <Text variant="caption" color="#CDEFFC">
         {label}
       </Text>
       <Text variant="title" color={colors.white} style={{ fontFamily: 'Nunito_900Black' }} numberOfLines={1} adjustsFontSizeToFit>
         {value}
       </Text>
-      <Text variant="caption" color={colors.mist} style={{ fontSize: 10 }}>
+      <Text variant="caption" color="#A9E3F8" style={{ fontSize: 10 }}>
         {badge.toUpperCase()}
       </Text>
     </View>
@@ -336,7 +338,8 @@ const styles = StyleSheet.create({
     borderColor: colors.surface,
   },
   hero: { borderRadius: radius.xl, padding: 20, overflow: 'hidden', ...shadow.glow },
-  heroBlob: { position: 'absolute', width: 220, height: 220, borderRadius: 110, backgroundColor: 'rgba(136,189,188,0.12)', top: -90, right: -60 },
+  heroBlob: { position: 'absolute', width: 220, height: 220, borderRadius: 110, backgroundColor: 'rgba(255,255,255,0.10)', top: -90, right: -60 },
+  heroNemo: { width: 104, height: 104, borderRadius: 52, backgroundColor: 'rgba(255,255,255,0.92)', alignItems: 'center', justifyContent: 'center', marginTop: -4 },
   heroStats: { flexDirection: 'row', marginTop: 16, gap: 8 },
   nemoCard: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   actions: { flexDirection: 'row', gap: 10 },

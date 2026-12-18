@@ -29,26 +29,26 @@ interface CategoryMeta {
 }
 
 export const EXPENSE_META: Record<ExpenseCategory, CategoryMeta> = {
-  housing: { label: 'Housing', icon: 'home', color: '#254E58', tint: '#D9EAE9' },
-  groceries: { label: 'Groceries', icon: 'basket', color: '#5B8C6E', tint: '#E1EDE5' },
-  transport: { label: 'Transport', icon: 'car-sport', color: '#4F7F8C', tint: '#DCE8EB' },
-  utilities: { label: 'Bills', icon: 'flash', color: '#B08A4F', tint: '#F1E8D8' },
-  shopping: { label: 'Shopping', icon: 'bag-handle', color: '#A8667A', tint: '#F2E2E7' },
-  entertainment: { label: 'Fun', icon: 'game-controller', color: '#7A6E9C', tint: '#E7E4EF' },
-  subscriptions: { label: 'Subscriptions', icon: 'repeat', color: '#5F7896', tint: '#E1E7EF' },
-  healthcare: { label: 'Health', icon: 'heart', color: '#B85C4A', tint: '#F6E4DF' },
-  dining: { label: 'Eating out', icon: 'fast-food', color: '#B97A4E', tint: '#F3E5DA' },
-  debt: { label: 'Debt & EMIs', icon: 'card', color: '#4F4A41', tint: '#E7E4DF' },
-  other: { label: 'Other', icon: 'ellipsis-horizontal-circle', color: '#6E6658', tint: '#ECE9E4' },
+  housing: { label: 'Housing', icon: 'home', color: '#00ABE4', tint: '#DAF2FC' },
+  groceries: { label: 'Groceries', icon: 'basket', color: '#22B573', tint: '#DDF5EA' },
+  transport: { label: 'Transport', icon: 'car-sport', color: '#3B82F6', tint: '#E0ECFE' },
+  utilities: { label: 'Bills', icon: 'flash', color: '#F5A524', tint: '#FEF3DC' },
+  shopping: { label: 'Shopping', icon: 'bag-handle', color: '#EC4899', tint: '#FCE4F1' },
+  entertainment: { label: 'Fun', icon: 'game-controller', color: '#8B5CF6', tint: '#EEE7FE' },
+  subscriptions: { label: 'Subscriptions', icon: 'repeat', color: '#6366F1', tint: '#E6E7FD' },
+  healthcare: { label: 'Health', icon: 'heart', color: '#EF5A5A', tint: '#FDE8E8' },
+  dining: { label: 'Eating out', icon: 'fast-food', color: '#F97316', tint: '#FEEBDC' },
+  debt: { label: 'Debt & EMIs', icon: 'card', color: '#475569', tint: '#E5E9EF' },
+  other: { label: 'Other', icon: 'ellipsis-horizontal-circle', color: '#94A3B8', tint: '#EEF1F5' },
 };
 
 export const INCOME_META: Record<IncomeSource, CategoryMeta> = {
   salary: { label: 'Salary', icon: 'briefcase', color: colors.primaryDeep, tint: colors.primarySoft },
-  freelance: { label: 'Freelance', icon: 'laptop', color: '#7A6E9C', tint: '#E7E4EF' },
-  business: { label: 'Business', icon: 'storefront', color: '#B08A4F', tint: '#F1E8D8' },
-  investments: { label: 'Investments', icon: 'trending-up', color: '#5B8C6E', tint: '#E1EDE5' },
-  rental: { label: 'Rental', icon: 'key', color: '#4F7F8C', tint: '#DCE8EB' },
-  other: { label: 'Other', icon: 'cash', color: '#6E6658', tint: '#ECE9E4' },
+  freelance: { label: 'Freelance', icon: 'laptop', color: '#8B5CF6', tint: '#EEE7FE' },
+  business: { label: 'Business', icon: 'storefront', color: '#F5A524', tint: '#FEF3DC' },
+  investments: { label: 'Investments', icon: 'trending-up', color: '#22B573', tint: '#DDF5EA' },
+  rental: { label: 'Rental', icon: 'key', color: '#3B82F6', tint: '#E0ECFE' },
+  other: { label: 'Other', icon: 'cash', color: '#94A3B8', tint: '#EEF1F5' },
 };
 
 export const EXPENSE_CATEGORIES = Object.keys(EXPENSE_META) as ExpenseCategory[];

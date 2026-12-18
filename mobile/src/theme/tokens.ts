@@ -1,64 +1,65 @@
 /**
- * Palette
- *   #88BDBC mist    — Nemo, highlights, glows
- *   #254E58 teal    — primary actions, hero surfaces
- *   #112D32 night   — text, darkest surfaces
- *   #4F4A41 bark    — secondary text, warm accents
- *   #6E6658 taupe   — muted text, info accents
- * Supporting tints below are mixed from these five.
+ * Palette — blue shades and white
+ *   #E9F1FA light blue  — app background
+ *   #00ABE4 bright blue — primary actions, highlights, Nemo
+ *   #FFFFFF white       — cards and surfaces
+ * Text uses a deep navy for contrast; supporting tints are mixed from the blues.
  */
 const palette = {
-  mist: '#88BDBC',
-  teal: '#254E58',
-  night: '#112D32',
-  bark: '#4F4A41',
-  taupe: '#6E6658',
+  lightBlue: '#E9F1FA',
+  brightBlue: '#00ABE4',
+  navy: '#0B2540',
 } as const;
 
 export const colors = {
   ...palette,
 
-  bg: '#EEF5F4',
-  bgDeep: '#DCEAE9',
+  bg: palette.lightBlue,
+  bgDeep: '#D7E5F4',
   surface: '#FFFFFF',
-  surfaceAlt: '#E6F0EF',
-  line: '#D3E3E2',
-  ink: palette.night,
-  inkSoft: palette.bark,
-  muted: palette.taupe,
+  surfaceAlt: '#F3F8FD',
+  line: '#D6E4F2',
+  ink: palette.navy,
+  inkSoft: '#3D5673',
+  muted: '#7189A6',
 
-  primary: palette.teal,
-  primaryDeep: palette.night,
-  primarySoft: '#D9EAE9',
-  primaryGlow: palette.mist,
-  mintLine: '#BCD8D7',
+  primary: palette.brightBlue,
+  /** Darker blue for text and icons on white, where #00ABE4 is too light to read. */
+  primaryDeep: '#0077A8',
+  primarySoft: '#DAF2FC',
+  primaryGlow: '#7FD6F3',
+  mintLine: '#B5E4F6',
 
-  nemoLight: '#B6DDDB',
-  nemo: palette.mist,
-  nemoDark: '#5F9898',
-  blush: '#F0A9A0',
+  /** Hero gradient on the dashboard. */
+  heroStart: '#0CB6EE',
+  heroEnd: '#0284C7',
 
-  // Accents, harmonised with the palette.
-  lavender: palette.taupe,
-  lavenderSoft: '#ECE8E1',
-  lavenderLine: '#DDD6CB',
-  lavenderInk: palette.bark,
+  nemoLight: '#A6E6FB',
+  nemo: '#3CC3EE',
+  nemoDark: '#0A98C9',
+  blush: '#FFA9B6',
 
-  sun: '#C9A46A',
-  sunSoft: '#F3ECDF',
-  sunLine: '#E6D8BE',
-  sunInk: '#7A5F2E',
+  // Accents
+  lavender: '#5B6CF0',
+  lavenderSoft: '#E7EAFD',
+  lavenderLine: '#D3D9FB',
+  lavenderInk: '#3A47B8',
 
-  coral: '#B85C4A',
-  coralSoft: '#F6E4DF',
-  coralLine: '#EBCCC4',
+  sun: '#F5A524',
+  sunSoft: '#FEF3DC',
+  sunLine: '#F8E0AE',
+  sunInk: '#8A5A00',
 
-  sky: '#4F7F8C',
-  skySoft: '#DCE8EB',
+  coral: '#EF5A5A',
+  coralSoft: '#FDE8E8',
+  coralLine: '#F8CACA',
+
+  sky: palette.brightBlue,
+  skySoft: '#DAF2FC',
 
   white: '#FFFFFF',
   black: '#000000',
-  overlay: 'rgba(17, 45, 50, 0.5)',
+  overlay: 'rgba(11, 37, 64, 0.45)',
 } as const;
 
 export const radius = { sm: 10, md: 16, lg: 22, xl: 28, pill: 999 } as const;
@@ -75,22 +76,22 @@ export const fonts = {
 
 export const shadow = {
   card: {
-    shadowColor: palette.night,
+    shadowColor: palette.navy,
     shadowOpacity: 0.08,
     shadowRadius: 18,
     shadowOffset: { width: 0, height: 8 },
     elevation: 3,
   },
   soft: {
-    shadowColor: palette.night,
+    shadowColor: palette.navy,
     shadowOpacity: 0.06,
     shadowRadius: 10,
     shadowOffset: { width: 0, height: 4 },
     elevation: 2,
   },
   glow: {
-    shadowColor: palette.teal,
-    shadowOpacity: 0.3,
+    shadowColor: palette.brightBlue,
+    shadowOpacity: 0.35,
     shadowRadius: 16,
     shadowOffset: { width: 0, height: 8 },
     elevation: 8,

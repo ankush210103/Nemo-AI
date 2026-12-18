@@ -397,7 +397,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderStyle: 'dashed',
     borderColor: colors.mintLine,
-    backgroundColor: '#F3F9F8',
+    backgroundColor: '#F2FAFE',
   },
   dropIcon: { width: 64, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primarySoft },
   fileCard: { flexDirection: 'row', gap: 14, alignItems: 'center', marginTop: 20 },

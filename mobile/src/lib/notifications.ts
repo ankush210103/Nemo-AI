@@ -27,7 +27,7 @@ async function ensureChannel() {
       name: 'Nemo reminders',
       importance: AndroidImportance.HIGH,
       vibrationPattern: [0, 200, 120, 200],
-      lightColor: '#254E58',
+      lightColor: '#00ABE4',
     });
   }
 }

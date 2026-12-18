@@ -32,7 +32,7 @@ export default function Me() {
       title: 'Your money profile',
       items: [
         { icon: 'person', label: 'Personal details', sub: [profile?.ageRange, profile?.occupation].filter(Boolean).join(' · ') || 'Name, age, work', color: colors.primary, onPress: () => router.push('/edit/personal') },
-        { icon: 'briefcase', label: 'Income', sub: s ? `${money(s.income.planned)} / month` : undefined, color: '#5B8C6E', onPress: () => router.push('/income') },
+        { icon: 'briefcase', label: 'Income', sub: s ? `${money(s.income.planned)} / month` : undefined, color: '#22B573', onPress: () => router.push('/income') },
         { icon: 'receipt', label: 'Monthly expenses', sub: s ? `${money(s.expenses.planned)} planned` : undefined, color: colors.coral, onPress: () => router.push('/edit/expenses') },
         { icon: 'shield-checkmark', label: 'Savings & debt', color: colors.sky, onPress: () => router.push('/edit/savings') },
         { icon: 'flag', label: 'Goals & challenges', color: colors.sun, onPress: () => router.push('/edit/goals') },

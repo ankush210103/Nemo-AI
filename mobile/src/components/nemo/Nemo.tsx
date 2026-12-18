@@ -299,7 +299,7 @@ function NemoBase({
           )}
 
           {mood === 'worried' && (
-            <Path d="M160 66 C160 66 152 78 152 83 a8 8 0 0 0 16 0 C168 78 160 66 160 66 Z" fill="#A9D3DC" opacity={0.95} />
+            <Path d="M160 66 C160 66 152 78 152 83 a8 8 0 0 0 16 0 C168 78 160 66 160 66 Z" fill="#9EDCF5" opacity={0.95} />
           )}
           {mood === 'sleepy' && (
             <G fill={colors.inkSoft} opacity={0.6}>
@@ -445,7 +445,7 @@ const ringBox = (size: number): ViewStyle => ({
 
 const styles = StyleSheet.create({
   ring: { borderWidth: 3, borderColor: colors.primary },
-  shadow: { position: 'absolute', backgroundColor: colors.night },
+  shadow: { position: 'absolute', backgroundColor: colors.navy },
   arm: { position: 'absolute', backgroundColor: colors.nemo, borderWidth: 0 },
   thinkBubble: {
     position: 'absolute',
