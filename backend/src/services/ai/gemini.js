@@ -6,12 +6,12 @@ let client = null;
 
 const MAX_ATTEMPTS = 3;
 /** The primary model gets a shorter leash so an overloaded model fails over quickly. */
-const PRIMARY_TIMEOUT_MS = 25_000;
+const PRIMARY_TIMEOUT_MS = 12_000;
 const FALLBACK_TIMEOUT_MS = 45_000;
 /** Overloaded / transient server errors worth retrying. */
 const RETRYABLE = new Set([429, 500, 502, 503, 504]);
 /** After the primary model fails, skip it for a while (circuit breaker) so requests stay fast. */
-const PRIMARY_COOLDOWN_MS = 5 * 60_000;
+const PRIMARY_COOLDOWN_MS = 30 * 60_000;
 let primaryDownUntil = 0;
 
 function getClient() {
